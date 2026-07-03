@@ -1,0 +1,6 @@
+openai
+instructor
+tenacity
+pydantic
+fastapi
+uvicorn
