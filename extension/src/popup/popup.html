@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>NotInterested</h1>
+    <label class="toggle">
+      <input type="checkbox" id="paused" />
+      <span>Pause filtering</span>
+    </label>
+  </header>
+
+  <section>
+    <h2>Show me</h2>
+    <div id="categories"></div>
+  </section>
+
+  <section>
+    <h2>Classification</h2>
+    <div class="field">
+      <label><input type="radio" name="provider" value="byok" /> My own API key</label>
+      <label><input type="radio" name="provider" value="service" /> NotInterested service</label>
+    </div>
+
+    <div id="byok-fields">
+      <div class="field">
+        <label for="byok-base-url">Base URL (OpenAI-compatible)</label>
+        <input type="text" id="byok-base-url" placeholder="https://api.openai.com/v1" />
+      </div>
+      <div class="field">
+        <label for="byok-api-key">API key</label>
+        <input type="password" id="byok-api-key" placeholder="sk-..." />
+      </div>
+      <div class="field">
+        <label for="byok-model">Model</label>
+        <input type="text" id="byok-model" placeholder="gpt-4o-mini" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="service-url">Service URL</label>
+      <input type="text" id="service-url" placeholder="http://localhost:8009" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Community</h2>
+    <label class="toggle">
+      <input type="checkbox" id="use-shared-lookup" />
+      <span>Use shared labels (sends post IDs only, never content)</span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="contribute-labels" />
+      <span>Contribute my labels (label + model name only, never content)</span>
+    </label>
+  </section>
+
+  <footer id="status"></footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

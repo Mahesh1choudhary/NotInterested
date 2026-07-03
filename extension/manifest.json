@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "NotInterested",
+  "version": "0.1.0",
+  "description": "Your LinkedIn feed, on your terms - classify posts and see only the categories you choose.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://api.openai.com/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost:8009/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["src/content/content_main.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "NotInterested"
+  }
+}
